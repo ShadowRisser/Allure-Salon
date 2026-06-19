@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Allure Salon & Spa | Demo Booking Site</title>
+    <meta name="description" content="A polished demo booking website for Allure Salon & Spa in F-10 Islamabad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Allure Salon & Spa home">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>Allure Salon & Spa</strong>
+          <small>Concept demo</small>
+        </span>
+      </a>
+
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <i data-lucide="menu" aria-hidden="true"></i>
+        <span class="sr-only">Open menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" data-nav>
+        <a href="#services">Services</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#booking">Booking</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="ghost-button" href="tel:+92518891282">
+          <i data-lucide="phone" aria-hidden="true"></i>
+          <span>Call</span>
+        </a>
+        <a class="solid-button" href="#booking">
+          <i data-lucide="calendar-check" aria-hidden="true"></i>
+          <span>Book</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/hero-salon.webp" width="1792" height="1024" alt="Luxury salon reception and styling area">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">F-10/2 Islamabad beauty salon</p>
+          <h1 id="hero-title">Allure Salon & Spa</h1>
+          <p class="hero-copy">Premium bridal makeup, hair glossing, nails, facials, spa care, and occasion styling with a booking flow built for busy clients.</p>
+          <div class="hero-actions">
+            <a class="solid-button large" href="#booking">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Start booking</span>
+            </a>
+            <a class="outline-button large" href="https://maps.app.goo.gl/AZBR5dsYkcXB75q9A" target="_blank" rel="noreferrer">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Open Maps</span>
+            </a>
+          </div>
+          <dl class="hero-facts" aria-label="Salon quick facts">
+            <div>
+              <dt>Hours</dt>
+              <dd>11 AM - 8 PM daily</dd>
+            </div>
+            <div>
+              <dt>Area</dt>
+              <dd>Tariq Market, F-10/2</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>051 8891282</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="quick-strip" aria-label="Salon highlights">
+        <div class="strip-item">
+          <i data-lucide="crown" aria-hidden="true"></i>
+          <span>Bridal and event-ready packages</span>
+        </div>
+        <div class="strip-item">
+          <i data-lucide="scissors" aria-hidden="true"></i>
+          <span>Hair, color, gloss, blowdry</span>
+        </div>
+        <div class="strip-item">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <span>Approval-based appointment confirmation</span>
+        </div>
+      </section>
+
+      <section id="booking" class="section booking-section" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <p class="eyebrow">Online booking</p>
+          <h2 id="booking-title">Choose services, pick a time, send the request.</h2>
+          <p>Demo pricing is editable in the code. Appointments save locally and can be exported from the manager view.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="booking-form" novalidate>
+            <fieldset>
+              <legend>1. Select services</legend>
+              <div class="category-tabs" role="tablist" aria-label="Service categories" data-category-tabs></div>
+              <div class="service-grid" data-service-grid></div>
+              <p class="field-error" id="service-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Appointment details</legend>
+              <div class="form-grid two">
+                <label>
+                  Preferred stylist
+                  <select id="stylist" name="stylist">
+                    <option value="First available">First available</option>
+                    <option value="Bridal specialist">Bridal specialist</option>
+                    <option value="Hair colorist">Hair colorist</option>
+                    <option value="Nail artist">Nail artist</option>
+                    <option value="Spa therapist">Spa therapist</option>
+                  </select>
+                </label>
+                <label>
+                  Date
+                  <input id="date" name="date" type="date" required>
+                  <span class="field-error" data-error-for="date"></span>
+                </label>
+              </div>
+              <div>
+                <span class="field-label">Available time</span>
+                <div class="time-grid" data-time-grid></div>
+                <p class="field-error" id="time-error" role="alert"></p>
+              </div>
+              <div class="form-grid two">
+                <label class="check-row">
+                  <input type="checkbox" id="private-room" name="privateRoom">
+                  <span>Request private room</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="consultation" name="consultation">
+                  <span>Add consultation call</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Client details</legend>
+              <div class="form-grid two">
+                <label>
+                  Full name
+                  <input id="client-name" name="clientName" type="text" autocomplete="name" required>
+                  <span class="field-error" data-error-for="client-name"></span>
+                </label>
+                <label>
+                  Phone
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+                  <span class="field-error" data-error-for="phone"></span>
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>
+                  Email
+                  <input id="email" name="email" type="email" autocomplete="email">
+                </label>
+                <label>
+                  Occasion
+                  <select id="occasion" name="occasion">
+                    <option value="Regular appointment">Regular appointment</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Party">Party</option>
+                    <option value="Self-care day">Self-care day</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Notes
+                <textarea id="notes" name="notes" rows="4" placeholder="Hair length, skin concerns, bridal date, preferred finish"></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="solid-button" type="submit">
+                  <i data-lucide="calendar-plus" aria-hidden="true"></i>
+                  <span>Request appointment</span>
+                </button>
+                <button class="ghost-button" type="button" data-clear-selection>
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="booking-summary" aria-label="Booking summary">
+            <div class="summary-block">
+              <p class="eyebrow">Your selection</p>
+              <div data-summary-empty class="empty-state">Select at least one service to build your quote.</div>
+              <ul class="summary-list" data-summary-list></ul>
+            </div>
+            <dl class="quote-total">
+              <div>
+                <dt>Estimated time</dt>
+                <dd data-summary-duration>0 min</dd>
+              </div>
+              <div>
+                <dt>Estimated total</dt>
+                <dd data-summary-price>PKR 0</dd>
+              </div>
+            </dl>
+            <div class="summary-note">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <p>Final confirmation, exact artist assignment, and deposit rules should be confirmed by the salon before launch.</p>
+            </div>
+            <button class="outline-button full-width" type="button" data-print-quote>
+              <i data-lucide="printer" aria-hidden="true"></i>
+              <span>Print quote</span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="services" class="section services-band" aria-labelledby="services-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Signature menu</p>
+          <h2 id="services-title">Built for everyday clients and bridal bookings.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <img src="assets/bridal-makeup.webp" width="1024" height="1024" loading="lazy" alt="Bridal makeup service in a salon studio">
+            <div>
+              <h3>Bridal studio</h3>
+              <p>Mehndi, Barat, Walima, party makeup, draping, hair setting, trials, and private-room requests.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <img src="assets/hair-glossing.webp" width="1024" height="1024" loading="lazy" alt="Glossy hair styling service">
+            <div>
+              <h3>Hair lounge</h3>
+              <p>Signature haircut, blowdry, glossing, color refresh, keratin-style smoothing, and styling add-ons.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <img src="assets/nails-spa.webp" width="1024" height="1024" loading="lazy" alt="Premium manicure and spa care">
+            <div>
+              <h3>Nails and spa</h3>
+              <p>Manicure, pedicure, gel polish, facials, massage, waxing, and recovery treatments.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="bridal" class="section bridal-section" aria-labelledby="bridal-title">
+        <div class="section-heading">
+          <p class="eyebrow">Bridal planning</p>
+          <h2 id="bridal-title">A wedding flow that reduces back-and-forth.</h2>
+          <p>Package cards, consultation notes, delay policy, and booking status are all designed to become backend fields later.</p>
+        </div>
+        <div class="package-grid">
+          <article class="package-card">
+            <div class="package-head">
+              <h3>Mehndi Glow</h3>
+              <span>PKR 45,000+</span>
+            </div>
+            <p>Soft glam makeup, hair setting, dupatta help, lashes, and finishing touch-up.</p>
+            <button class="text-button" type="button" data-package-service="mehndi">Add package</button>
+          </article>
+          <article class="package-card featured-package">
+            <div class="package-head">
+              <h3>Barat Signature</h3>
+              <span>PKR 85,000+</span>
+            </div>
+            <p>Full bridal makeup, luxury hair styling, jewelry setting, draping, lashes, and studio-ready finish.</p>
+            <button class="text-button" type="button" data-package-service="barat">Add package</button>
+          </article>
+          <article class="package-card">
+            <div class="package-head">
+              <h3>Three Day Bride</h3>
+              <span>PKR 175,000+</span>
+            </div>
+            <p>Mehndi, Barat, and Walima coverage with consultation, trial note, and schedule hold.</p>
+            <button class="text-button" type="button" data-package-service="three-day">Add package</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section operations-section" aria-labelledby="ops-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Manager view</p>
+          <h2 id="ops-title">Bookings, status, exports, and follow-up.</h2>
+        </div>
+        <div class="manager-toolbar">
+          <button class="outline-button" type="button" data-export-csv>
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Export CSV</span>
+          </button>
+          <button class="ghost-button danger" type="button" data-clear-bookings>
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>Clear demo data</span>
+          </button>
+        </div>
+        <div class="metrics-grid" data-metrics></div>
+        <div class="table-wrap">
+          <table>
+            <caption>Local demo appointment requests</caption>
+            <thead>
+              <tr>
+                <th scope="col">Booking</th>
+                <th scope="col">Client</th>
+                <th scope="col">Date</th>
+                <th scope="col">Services</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody data-bookings-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section gallery-section" aria-labelledby="gallery-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Visual direction</p>
+          <h2 id="gallery-title">Original imagery for the demo.</h2>
+        </div>
+        <div class="gallery-grid">
+          <img src="assets/hero-salon.webp" width="1792" height="1024" loading="lazy" alt="Salon interior concept">
+          <img src="assets/bridal-makeup.webp" width="1024" height="1024" loading="lazy" alt="Bridal makeup concept">
+          <img src="assets/hair-glossing.webp" width="1024" height="1024" loading="lazy" alt="Hair glossing concept">
+          <img src="assets/nails-spa.webp" width="1024" height="1024" loading="lazy" alt="Nail spa concept">
+        </div>
+      </section>
+
+      <section class="section client-section" aria-labelledby="client-title">
+        <div class="section-heading">
+          <p class="eyebrow">Client confidence</p>
+          <h2 id="client-title">The pages a serious salon needs before ads.</h2>
+        </div>
+        <div class="trust-grid">
+          <article>
+            <i data-lucide="badge-check" aria-hidden="true"></i>
+            <h3>Policies</h3>
+            <p>Deposit prompts, delay notes, rescheduling windows, and cancellation messaging ready for exact rules.</p>
+          </article>
+          <article>
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            <h3>Follow-up</h3>
+            <p>Each booking can be copied as a WhatsApp-ready message with service, time, total, and client notes.</p>
+          </article>
+          <article>
+            <i data-lucide="gift" aria-hidden="true"></i>
+            <h3>Retail and gifts</h3>
+            <p>Memberships, treatment bundles, event prep, and gift card sections can turn into payment products.</p>
+          </article>
+          <article>
+            <i data-lucide="star" aria-hidden="true"></i>
+            <h3>Reviews</h3>
+            <p>Testimonials, Instagram proof, and real before-after galleries can be plugged into the same layout.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="location" class="section location-section" aria-labelledby="location-title">
+        <div class="location-copy">
+          <p class="eyebrow">Visit</p>
+          <h2 id="location-title">Tariq Market, F-10/2 Islamabad.</h2>
+          <p>Plot no. 1-0, Office #2, Tariq Market, F-10/2, Islamabad, Pakistan.</p>
+          <div class="contact-list">
+            <a href="tel:+92518891282">
+              <i data-lucide="phone" aria-hidden="true"></i>
+              <span>051 8891282</span>
+            </a>
+            <a href="https://maps.app.goo.gl/AZBR5dsYkcXB75q9A" target="_blank" rel="noreferrer">
+              <i data-lucide="navigation" aria-hidden="true"></i>
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+          <dl class="hours-list">
+            <div><dt>Monday - Sunday</dt><dd>11:00 AM - 8:00 PM</dd></div>
+            <div><dt>Bookings</dt><dd>Approval confirmation recommended</dd></div>
+          </dl>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Google map for Allure Salon & Spa in F-10 Islamabad"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Allure%20Salon%20%26%20Spa%20Tariq%20Market%20F-10%2F2%20Islamabad&output=embed">
+          </iframe>
+        </div>
+      </section>
+    </main>
+
+    <div class="mobile-book-bar" aria-label="Quick booking actions">
+      <a class="ghost-button" href="tel:+92518891282">
+        <i data-lucide="phone" aria-hidden="true"></i>
+        <span>Call</span>
+      </a>
+      <a class="solid-button" href="#booking">
+        <i data-lucide="calendar-check" aria-hidden="true"></i>
+        <span>Book</span>
+      </a>
+    </div>
+
+    <dialog class="booking-dialog" data-dialog>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Request received</p>
+          <h2>Appointment draft created</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close confirmation">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dialog-body" data-dialog-body></div>
+      <div class="dialog-actions">
+        <button class="outline-button" type="button" data-copy-whatsapp>
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span>Copy WhatsApp message</span>
+        </button>
+        <button class="solid-button" type="button" data-calendar-download>
+          <i data-lucide="calendar-days" aria-hidden="true"></i>
+          <span>Download calendar</span>
+        </button>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <footer class="site-footer">
+      <p>Allure Salon & Spa concept demo. Replace demo prices, photos, policies, and payment rules before public launch.</p>
+    </footer>
+
+    <script src="vendor/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
